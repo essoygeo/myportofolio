@@ -78,7 +78,7 @@ export function Contact({ data, socials, identity, locale }: ContactProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.6 }}
-            className="rounded-[2rem] border border-white/10 bg-white/5 p-6 backdrop-blur-xl"
+            className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm"
           >
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="grid gap-2">
@@ -90,7 +90,7 @@ export function Contact({ data, socials, identity, locale }: ContactProps) {
                   type="text"
                   required
                   placeholder={data.form.name}
-                  className="h-12 rounded-2xl border border-white/10 bg-slate-950/50 px-4 text-sm text-white outline-none placeholder:text-slate-500 focus:border-cyan-400/30"
+                  className="h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:border-cyan-400 focus:bg-white"
                 />
               </label>
               <label className="grid gap-2">
@@ -102,7 +102,7 @@ export function Contact({ data, socials, identity, locale }: ContactProps) {
                   type="email"
                   required
                   placeholder={data.form.email}
-                  className="h-12 rounded-2xl border border-white/10 bg-slate-950/50 px-4 text-sm text-white outline-none placeholder:text-slate-500 focus:border-cyan-400/30"
+                  className="h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:border-cyan-400 focus:bg-white"
                 />
               </label>
             </div>
@@ -116,7 +116,7 @@ export function Contact({ data, socials, identity, locale }: ContactProps) {
                 type="text"
                 required
                 placeholder={data.form.subject}
-                className="h-12 w-full rounded-2xl border border-white/10 bg-slate-950/50 px-4 text-sm text-white outline-none placeholder:text-slate-500 focus:border-cyan-400/30"
+                className="h-12 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:border-cyan-400 focus:bg-white"
               />
             </label>
 
@@ -129,7 +129,7 @@ export function Contact({ data, socials, identity, locale }: ContactProps) {
                 rows={6}
                 required
                 placeholder={data.form.message}
-                className="w-full rounded-2xl border border-white/10 bg-slate-950/50 px-4 py-3 text-sm text-white outline-none placeholder:text-slate-500 focus:border-cyan-400/30"
+                className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:border-cyan-400 focus:bg-white"
               />
             </label>
 
@@ -137,16 +137,16 @@ export function Contact({ data, socials, identity, locale }: ContactProps) {
               <button
                 type="submit"
                 disabled={state === "loading"}
-                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-medium text-slate-950 transition hover:bg-cyan-100 disabled:cursor-not-allowed disabled:opacity-70"
+                className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-3 text-sm font-medium text-white transition hover:bg-cyan-700 disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {state === "loading" ? data.form.pending : data.form.button}{" "}
                 <Send className="h-4 w-4" />
               </button>
               {state === "success" ? (
-                <p className="text-sm text-emerald-300">{data.form.success}</p>
+                <p className="text-sm text-emerald-700">{data.form.success}</p>
               ) : null}
               {state === "error" ? (
-                <p className="text-sm text-rose-300">{data.form.error}</p>
+                <p className="text-sm text-rose-600">{data.form.error}</p>
               ) : null}
             </div>
             <p className="mt-4 text-xs leading-6 text-slate-500">{data.form.helper}</p>
@@ -159,36 +159,36 @@ export function Contact({ data, socials, identity, locale }: ContactProps) {
             transition={{ duration: 0.6, delay: 0.05 }}
             className="space-y-6"
           >
-            <div className="rounded-[2rem] border border-white/10 bg-white/5 p-6 backdrop-blur-xl">
+            <div className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
               <div className="flex items-start gap-3">
-                <div className="rounded-2xl border border-white/10 bg-white/5 p-3 text-white">
+                <div className="rounded-2xl border border-cyan-200 bg-cyan-50 p-3 text-cyan-700">
                   <Mail className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-sm text-slate-400">{data.emailLabel}</p>
-                  <a className="text-lg font-medium text-white" href={`mailto:${identity.email}`}>
+                  <p className="text-sm text-slate-500">{data.emailLabel}</p>
+                  <a className="text-lg font-medium text-slate-900" href={`mailto:${identity.email}`}>
                     {identity.email}
                   </a>
                 </div>
               </div>
 
               <div className="mt-5 flex items-start gap-3">
-                <div className="rounded-2xl border border-white/10 bg-white/5 p-3 text-white">
+                <div className="rounded-2xl border border-cyan-200 bg-cyan-50 p-3 text-cyan-700">
                   <MapPin className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-sm text-slate-400">{data.locationLabel}</p>
-                  <p className="text-lg font-medium text-white">{identity.location}</p>
+                  <p className="text-sm text-slate-500">{data.locationLabel}</p>
+                  <p className="text-lg font-medium text-slate-900">{identity.location}</p>
                 </div>
               </div>
 
-              <p className="mt-5 text-sm leading-7 text-slate-300">
-                <span className="text-slate-400">{data.availabilityLabel}: </span>
+              <p className="mt-5 text-sm leading-7 text-slate-600">
+                <span className="text-slate-500">{data.availabilityLabel}: </span>
                 {identity.availability}
               </p>
             </div>
 
-            <div className="rounded-[2rem] border border-white/10 bg-white/5 p-6 backdrop-blur-xl">
+            <div className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
               <p className="text-xs uppercase tracking-[0.24em] text-slate-500">{data.socialsLabel}</p>
               <div className="mt-5 grid gap-3">
                 {socials.map((social) => {
@@ -197,10 +197,10 @@ export function Contact({ data, socials, identity, locale }: ContactProps) {
                     <a
                       key={social.label}
                       href={social.href}
-                      className="flex items-center justify-between rounded-2xl border border-white/10 bg-slate-950/40 px-4 py-3 text-sm text-slate-200 transition hover:border-cyan-400/20 hover:bg-cyan-400/10 hover:text-white"
+                      className="flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 transition hover:border-cyan-300 hover:bg-cyan-50 hover:text-cyan-800"
                     >
                       <span className="inline-flex items-center gap-3">
-                        <Icon className="h-4 w-4 text-cyan-300/80" />
+                        <Icon className="h-4 w-4 text-cyan-600" />
                         {socialIconLabel[social.icon]}
                       </span>
                       <ArrowRight className="h-4 w-4" />

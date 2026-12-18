@@ -27,22 +27,22 @@ export function Skills({ skills, copy }: SkillsProps) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: index * 0.05 }}
-              className="rounded-[2rem] border border-white/10 bg-white/5 p-6 backdrop-blur-xl transition duration-300 hover:border-cyan-400/20 hover:bg-white/[0.07]"
+              className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:border-cyan-300 hover:shadow-md"
             >
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-400/10 text-sm font-bold text-cyan-300">
+                <span className="flex h-10 w-10 items-center justify-center rounded-2xl border border-cyan-200 bg-cyan-50 text-sm font-bold text-cyan-700">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <p className="text-xs font-semibold uppercase tracking-[0.26em] text-cyan-300/80">
+                <p className="text-xs font-semibold uppercase tracking-[0.26em] text-cyan-700">
                   {group.title}
                 </p>
               </div>
-              <h3 className="mt-4 text-xl font-semibold text-white">{group.description}</h3>
+              <h3 className="mt-4 text-xl font-semibold text-slate-900">{group.description}</h3>
               <div className="mt-6 flex flex-wrap gap-2">
                 {group.items.map((item) => (
                   <span
                     key={item}
-                    className="rounded-full border border-white/10 bg-slate-950/40 px-3 py-2 text-sm text-slate-300 transition hover:border-cyan-400/20 hover:bg-cyan-400/10 hover:text-white"
+                    className="rounded-full border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700 transition hover:border-cyan-300 hover:bg-cyan-50 hover:text-cyan-800"
                   >
                     {item}
                   </span>

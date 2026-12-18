@@ -8,7 +8,6 @@ import { Hero } from "@/components/site/hero";
 import { About } from "@/components/site/about";
 import { Projects } from "@/components/site/projects";
 import { Skills } from "@/components/site/skills";
-import { Testimonials } from "@/components/site/testimonials";
 import { Contact } from "@/components/site/contact";
 import { Footer } from "@/components/site/footer";
 import { FloatingWhatsApp } from "@/components/site/floating-whatsapp";
@@ -51,7 +50,6 @@ export default function HomePage() {
         <About data={content.about} />
         <Projects projects={content.projects} copy={content.projectsSection} locale={locale} />
         <Skills skills={content.skills} copy={content.skillsSection} />
-        <Testimonials testimonials={content.testimonials} copy={content.testimonialsSection} />
         <Contact data={content.contact} socials={portfolioData.socials} identity={identity} locale={locale} />
       </main>
       <Footer data={content.footer} />

@@ -32,11 +32,11 @@ export type Project = {
   githubUrl?: string;
   image?: string;
   imageFit?: "cover" | "contain";
-  featured?: boolean;
   explain?: {
     intro: string;
     points: string[];
     outro: string;
+    images?: string[];
   };
 };
 
@@ -44,13 +44,6 @@ export type SkillGroup = {
   title: string;
   description: string;
   items: string[];
-};
-
-export type Testimonial = {
-  quote: string;
-  name: string;
-  role: string;
-  company: string;
 };
 
 export type SocialLink = {
@@ -102,12 +95,6 @@ export type SkillsContent = {
   description: string;
 };
 
-export type TestimonialsContent = {
-  eyebrow: string;
-  title: string;
-  description: string;
-};
-
 export type ContactContent = {
   eyebrow: string;
   title: string;
@@ -147,8 +134,6 @@ export type LocaleContent = {
   projects: Project[];
   skillsSection: SkillsContent;
   skills: SkillGroup[];
-  testimonialsSection: TestimonialsContent;
-  testimonials: Testimonial[];
   contact: ContactContent;
   footer: FooterContent;
 };
@@ -256,8 +241,8 @@ export const portfolioData: PortfolioData = {
       projectsSection: {
         eyebrow: "Réalisations",
         title: "Projets et expériences",
-        description:
-          "Applications web et mobiles développées avec Laravel, Flutter, Spring Boot, Angular et Next.js.",
+          description:
+            "Applications web et mobiles développées avec Laravel, Flutter, Inertia, PostgreSQL et Next.js.",
         allLabel: "Tous",
       },
       projects: [
@@ -268,10 +253,17 @@ export const portfolioData: PortfolioData = {
             "Projet mobile qui met en relation des parents et des répétiteurs grâce à un algorithme intelligent de mise en relation, avec planification des séances et une passerelle de paiement des séances.",
           technologies: ["Dart", "Flutter", "Firebase Auth", "Laravel", "Sanctum"],
           githubUrl: "https://github.com/essoygeo/repeto_mobile-master",
-          image: "/repetomobile/repeto-4.jpeg",
+          image: "/repetomobile/repeto-1.jpeg",
           imageFit: "cover",
-          featured: true,
           explain: {
+            images: [
+              "/repetomobile/repeto-1.jpeg",
+              "/repetomobile/repeto-2.jpeg",
+              "/repetomobile/repeto-3.jpeg",
+              "/repetomobile/WhatsApp Image 2026-07-19 at 22.52.27.jpeg",
+              "/repetomobile/WhatsApp Image 2026-07-19 at 22.59.15.jpeg",
+              "/repetomobile/WhatsApp Image 2026-07-20 at 00.26.53.jpeg",
+            ],
             intro:
               "Repéto Mobile, c'est une application mobile qui met en relation les parents et les répétiteurs. Regarde, je t'explique sur le tableau !",
             points: [
@@ -290,10 +282,16 @@ export const portfolioData: PortfolioData = {
             "ERP conçu pour une société locale afin de gérer les demandes de ressources matérielles et logicielles.",
           technologies: ["Laravel", "PHP", "MySQL"],
           githubUrl: "https://github.com/essoygeo/GestionDemandes",
-          image: "/GestionDemande.png",
+          image: "/gestionDemande/02-tableau-de-bord.png",
           imageFit: "cover",
-          featured: true,
           explain: {
+            images: [
+              "/gestionDemande/01-login.png",
+              "/gestionDemande/02-tableau-de-bord.png",
+              "/gestionDemande/03-liste-demandes.png",
+              "/gestionDemande/04-detail-demande.png",
+              "/gestionDemande/05-liste-utilisateurs.png",
+            ],
             intro:
               "GestionDemandes, c'est un ERP interne pour une société. Je t'explique ce qu'il fait !",
             points: [
@@ -306,24 +304,30 @@ export const portfolioData: PortfolioData = {
           },
         },
         {
-          title: "EgaBank",
-          category: "Full Stack",
+          title: "Univers RH",
+          category: "RH",
           description:
-            "Application bancaire permettant de simuler des transactions financières — retraits et crédits — avec gestion des comptes et des utilisateurs.",
-          technologies: ["Java EE", "Spring Boot", "Angular", "PostgreSQL"],
-          githubUrl: "https://github.com/essoygeo/banqueEga",
-          image: "/EGABANK.png",
+            "Plateforme RH multi-entreprise développée avec Laravel, Inertia et PostgreSQL. Elle couvre tout le parcours : création d'offres d'emploi, intégration des employés et génération des fiches de paie.",
+          technologies: ["Laravel", "Inertia.js", "PostgreSQL", "PHP"],
+          image: "/universRh/05-dashboard.png",
           imageFit: "cover",
           explain: {
-            intro:
-              "EgaBank, c'est une application bancaire complète. Laisse-moi te la présenter !",
-            points: [
-              "Une application bancaire permettant de simuler des transactions financières.",
-              "On y gère des retraits et des crédits sur les comptes des utilisateurs.",
-              "Une vraie gestion des comptes et des utilisateurs, comme une mini-banque.",
-              "Stack moderne : Java EE & Spring Boot côté back, Angular côté front, PostgreSQL pour les données.",
+            images: [
+              "/universRh/01-login.png",
+              "/universRh/02-carrieres-ramco.png",
+              "/universRh/04-carrieres-logistique-alpha.png",
+              "/universRh/05-dashboard.png",
             ],
-            outro: "Une architecture full stack solide, digne d'une vraie banque ! 🏦",
+            intro:
+              "Univers RH, c'est une plateforme RH multi-entreprise. Laisse-moi te montrer tout le parcours !",
+            points: [
+              "Une application multi-entreprise : chaque structure gère ses utilisateurs et ses données.",
+              "Le parcours commence par la création d'une offre d'emploi et le suivi des candidatures.",
+              "Une fois le candidat retenu, on passe à son intégration : dossier employé et affectation.",
+              "La plateforme génère ensuite les fiches de paie à partir des données de l'employé.",
+              "Côté technique : Laravel et Inertia pour l'application, PostgreSQL pour les données.",
+            ],
+            outro: "Un cycle RH complet, de l'offre d'emploi jusqu'à la fiche de paie ! 🚀",
           },
         },
       ],
@@ -348,27 +352,6 @@ export const portfolioData: PortfolioData = {
           title: "Outils & Pratiques",
           description: "Méthodes de travail et outillage du développeur.",
           items: ["Git & GitHub", "VS Code", "Linux", "Figma", "Agile / Scrum", "Déploiement"],
-        },
-      ],
-      testimonialsSection: {
-        eyebrow: "Recommandations",
-        title: "Témoignages",
-        description: "Des retours d'enseignants et de collaborateurs sur mon travail.",
-      },
-      testimonials: [
-        {
-          quote:
-            "Baliki est rigoureux, curieux et toujours prêt à apprendre. Il code proprement et va au bout de ses projets.",
-          name: "M. Komla Agbeko",
-          role: "Enseignant",
-          company: "IAI-Togo",
-        },
-        {
-          quote:
-            "Un développeur sérieux avec qui il est facile de collaborer : il comprend vite le besoin et livre un travail de qualité.",
-          name: "Aïcha Salifou",
-          role: "Développeuse",
-          company: "Collègue de promo",
         },
       ],
       contact: {
@@ -479,8 +462,8 @@ export const portfolioData: PortfolioData = {
       projectsSection: {
         eyebrow: "Work",
         title: "Projects & experience",
-        description:
-          "Web and mobile applications built with Laravel, Flutter, Spring Boot, Angular and Next.js.",
+          description:
+            "Web and mobile applications built with Laravel, Flutter, Inertia, PostgreSQL and Next.js.",
         allLabel: "All",
       },
       projects: [
@@ -491,10 +474,17 @@ export const portfolioData: PortfolioData = {
             "A mobile project connecting parents with tutors through a smart matching algorithm, with session scheduling and a payment gateway for sessions.",
           technologies: ["Dart", "Flutter", "Firebase Auth", "Laravel", "Sanctum"],
           githubUrl: "https://github.com/essoygeo/repeto_mobile-master",
-          image: "/repetomobile/repeto-4.jpeg",
+          image: "/repetomobile/repeto-1.jpeg",
           imageFit: "cover",
-          featured: true,
           explain: {
+            images: [
+              "/repetomobile/repeto-1.jpeg",
+              "/repetomobile/repeto-2.jpeg",
+              "/repetomobile/repeto-3.jpeg",
+              "/repetomobile/WhatsApp Image 2026-07-19 at 22.52.27.jpeg",
+              "/repetomobile/WhatsApp Image 2026-07-19 at 22.59.15.jpeg",
+              "/repetomobile/WhatsApp Image 2026-07-20 at 00.26.53.jpeg",
+            ],
             intro:
               "Repéto Mobile is a mobile app that connects parents with tutors. Look, let me explain it on the board!",
             points: [
@@ -513,10 +503,16 @@ export const portfolioData: PortfolioData = {
             "ERP built for a local company to manage requests for material and software resources.",
           technologies: ["Laravel", "PHP", "MySQL"],
           githubUrl: "https://github.com/essoygeo/GestionDemandes",
-          image: "/GestionDemande.png",
+          image: "/gestionDemande/02-tableau-de-bord.png",
           imageFit: "cover",
-          featured: true,
           explain: {
+            images: [
+              "/gestionDemande/01-login.png",
+              "/gestionDemande/02-tableau-de-bord.png",
+              "/gestionDemande/03-liste-demandes.png",
+              "/gestionDemande/04-detail-demande.png",
+              "/gestionDemande/05-liste-utilisateurs.png",
+            ],
             intro:
               "GestionDemandes is an internal ERP for a company. Let me tell you what it does!",
             points: [
@@ -529,23 +525,30 @@ export const portfolioData: PortfolioData = {
           },
         },
         {
-          title: "EgaBank",
-          category: "Full Stack",
+          title: "Univers RH",
+          category: "HR",
           description:
-            "Banking application to simulate financial transactions — withdrawals and credits — with account and user management.",
-          technologies: ["Java EE", "Spring Boot", "Angular", "PostgreSQL"],
-          githubUrl: "https://github.com/essoygeo/banqueEga",
-          image: "/EGABANK.png",
+            "Multi-company HR platform built with Laravel, Inertia and PostgreSQL. It covers the whole workflow: job offer creation, employee onboarding and payslip generation.",
+          technologies: ["Laravel", "Inertia.js", "PostgreSQL", "PHP"],
+          image: "/universRh/05-dashboard.png",
           imageFit: "cover",
           explain: {
-            intro: "EgaBank is a complete banking application. Let me walk you through it!",
-            points: [
-              "A banking application to simulate financial transactions.",
-              "It handles withdrawals and credits on user accounts.",
-              "Real account and user management, just like a mini-bank.",
-              "Modern stack: Java EE & Spring Boot on the back, Angular on the front, PostgreSQL for data.",
+            images: [
+              "/universRh/01-login.png",
+              "/universRh/02-carrieres-ramco.png",
+              "/universRh/04-carrieres-logistique-alpha.png",
+              "/universRh/05-dashboard.png",
             ],
-            outro: "A solid full stack architecture, worthy of a real bank! 🏦",
+            intro:
+              "Univers RH is a multi-company HR platform. Let me walk you through the whole workflow!",
+            points: [
+              "A multi-company app: each organization manages its own users and data.",
+              "The workflow starts with creating a job offer and tracking applications.",
+              "Once a candidate is hired, onboarding takes over: employee record and assignment.",
+              "The platform then generates payslips from the employee's data.",
+              "Tech side: Laravel and Inertia for the app, PostgreSQL for the data.",
+            ],
+            outro: "A complete HR cycle, from the job offer to the payslip! 🚀",
           },
         },
       ],
@@ -570,27 +573,6 @@ export const portfolioData: PortfolioData = {
           title: "Tools & Practices",
           description: "Developer workflow and tooling.",
           items: ["Git & GitHub", "VS Code", "Linux", "Figma", "Agile / Scrum", "Deployment"],
-        },
-      ],
-      testimonialsSection: {
-        eyebrow: "Recommendations",
-        title: "Testimonials",
-        description: "Feedback from teachers and collaborators about my work.",
-      },
-      testimonials: [
-        {
-          quote:
-            "Baliki is rigorous, curious and always ready to learn. He writes clean code and sees his projects through.",
-          name: "Mr. Komla Agbeko",
-          role: "Lecturer",
-          company: "IAI-Togo",
-        },
-        {
-          quote:
-            "A serious developer who is easy to collaborate with: he understands the need quickly and delivers quality work.",
-          name: "Aïcha Salifou",
-          role: "Developer",
-          company: "Classmate",
         },
       ],
       contact: {

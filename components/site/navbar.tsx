@@ -47,9 +47,9 @@ export function Navbar({ brand, nav, locale, onLocaleChange }: NavbarProps) {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6">
-      <div className="mx-auto flex max-w-7xl items-center justify-between rounded-full border border-white/10 bg-slate-950/80 px-4 py-3 shadow-2xl shadow-black/40 backdrop-blur-2xl">
-        <a href="#home" className="flex items-center gap-2 text-sm font-semibold tracking-[0.24em] text-white uppercase">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-cyan-400 to-blue-600 text-[11px] font-bold text-white shadow-glow">
+      <div className="mx-auto flex max-w-7xl items-center justify-between rounded-full border border-slate-200/80 bg-white/85 px-4 py-3 shadow-lg shadow-slate-200/60 backdrop-blur-2xl">
+        <a href="#home" className="flex items-center gap-2 text-sm font-semibold tracking-[0.24em] text-slate-900 uppercase">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 text-[11px] font-bold text-white shadow-glow">
             {brand
               .split(" ")
               .map((word) => word[0])
@@ -67,8 +67,8 @@ export function Navbar({ brand, nav, locale, onLocaleChange }: NavbarProps) {
               className={cn(
                 "rounded-full px-4 py-2 text-sm transition",
                 active === item.href
-                  ? "bg-white/10 text-white"
-                  : "text-slate-300 hover:bg-white/5 hover:text-white"
+                  ? "bg-slate-900 text-white"
+                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
               )}
             >
               {item.label}
@@ -77,12 +77,12 @@ export function Navbar({ brand, nav, locale, onLocaleChange }: NavbarProps) {
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
-          <div className="flex items-center rounded-full border border-white/10 bg-white/5 p-1 text-xs text-slate-300">
+          <div className="flex items-center rounded-full border border-slate-200 bg-slate-100 p-1 text-xs text-slate-600">
             <button
               type="button"
               onClick={() => onLocaleChange("fr")}
               className={`rounded-full px-3 py-1.5 transition ${
-                locale === "fr" ? "bg-white text-slate-950" : "text-slate-300 hover:text-white"
+                locale === "fr" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-900"
               }`}
             >
               FR
@@ -91,18 +91,18 @@ export function Navbar({ brand, nav, locale, onLocaleChange }: NavbarProps) {
               type="button"
               onClick={() => onLocaleChange("en")}
               className={`rounded-full px-3 py-1.5 transition ${
-                locale === "en" ? "bg-white text-slate-950" : "text-slate-300 hover:text-white"
+                locale === "en" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-900"
               }`}
-              >
-                EN
-              </button>
+            >
+              EN
+            </button>
           </div>
         </div>
 
         <button
           type="button"
           onClick={() => setOpen((value) => !value)}
-          className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 p-2 text-white transition hover:bg-white/10 md:hidden"
+          className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white p-2 text-slate-700 transition hover:bg-slate-100 md:hidden"
           aria-label={locale === "fr" ? "Ouvrir le menu" : "Open menu"}
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -116,7 +116,7 @@ export function Navbar({ brand, nav, locale, onLocaleChange }: NavbarProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="mx-auto mt-3 max-w-7xl rounded-3xl border border-white/10 bg-slate-950/90 p-3 shadow-2xl shadow-black/30 backdrop-blur-xl md:hidden"
+            className="mx-auto mt-3 max-w-7xl rounded-3xl border border-slate-200 bg-white/95 p-3 shadow-xl shadow-slate-200/70 backdrop-blur-xl md:hidden"
           >
             <div className="grid gap-1">
               {nav.map((item) => (
@@ -126,15 +126,15 @@ export function Navbar({ brand, nav, locale, onLocaleChange }: NavbarProps) {
                   className={cn(
                     "rounded-2xl px-4 py-3 text-sm transition",
                     active === item.href
-                      ? "bg-white/10 text-white"
-                      : "text-slate-200 hover:bg-white/5 hover:text-white"
+                      ? "bg-slate-900 text-white"
+                      : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                   )}
                   onClick={() => setOpen(false)}
                 >
                   {item.label}
                 </a>
               ))}
-              <div className="mt-2 flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-1 text-xs text-slate-300">
+              <div className="mt-2 flex items-center gap-2 rounded-2xl border border-slate-200 bg-slate-100 p-1 text-xs text-slate-600">
                 <button
                   type="button"
                   onClick={() => {
@@ -142,7 +142,7 @@ export function Navbar({ brand, nav, locale, onLocaleChange }: NavbarProps) {
                     setOpen(false);
                   }}
                   className={`flex-1 rounded-xl px-3 py-2 transition ${
-                    locale === "fr" ? "bg-white text-slate-950" : "text-slate-300"
+                    locale === "fr" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500"
                   }`}
                 >
                   FR
@@ -154,7 +154,7 @@ export function Navbar({ brand, nav, locale, onLocaleChange }: NavbarProps) {
                     setOpen(false);
                   }}
                   className={`flex-1 rounded-xl px-3 py-2 transition ${
-                    locale === "en" ? "bg-white text-slate-950" : "text-slate-300"
+                    locale === "en" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500"
                   }`}
                 >
                   EN

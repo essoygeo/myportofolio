@@ -102,26 +102,26 @@ export function CustomCursor() {
       className="pointer-events-none fixed left-0 top-0 z-[9999] hidden md:block"
     >
       <div
-        className="fixed h-14 w-14 rounded-full border border-cyan-300/40 bg-cyan-300/10 backdrop-blur-md transition-[transform,opacity,border-color,background-color] duration-150 ease-out"
+        className="fixed h-14 w-14 rounded-full border border-cyan-600/40 bg-cyan-500/10 backdrop-blur-md transition-[transform,opacity,border-color,background-color] duration-150 ease-out"
         style={{
           opacity: hidden ? 0 : 1,
           transform: `translate3d(${state.x - 28}px, ${state.y - 28}px, 0) scale(${
             state.active ? 1.35 : state.pressed ? 0.85 : 1
           })`,
-          borderColor: state.active ? "rgba(125, 211, 252, 0.7)" : "rgba(125, 211, 252, 0.35)",
+          borderColor: state.active ? "rgba(8, 145, 178, 0.75)" : "rgba(8, 145, 178, 0.4)",
           backgroundColor: state.active
-            ? "rgba(34, 211, 238, 0.18)"
-            : "rgba(34, 211, 238, 0.08)",
+            ? "rgba(6, 182, 212, 0.16)"
+            : "rgba(6, 182, 212, 0.07)",
         }}
       />
       <div
-        className="fixed h-2.5 w-2.5 rounded-full bg-cyan-200 shadow-[0_0_24px_rgba(34,211,238,0.55)] transition-[transform,opacity,background-color] duration-150 ease-out"
+        className="fixed h-2.5 w-2.5 rounded-full bg-cyan-600 shadow-[0_0_24px_rgba(8,145,178,0.35)] transition-[transform,opacity,background-color] duration-150 ease-out"
         style={{
           opacity: hidden ? 0 : 1,
           transform: `translate3d(${state.x - 5}px, ${state.y - 5}px, 0) scale(${
             state.active ? 0.7 : state.pressed ? 1.3 : 1
           })`,
-          backgroundColor: state.active ? "#fff7ed" : "#a5f3fc",
+          backgroundColor: state.active ? "#0f172a" : "#0891b2",
         }}
       />
     </div>

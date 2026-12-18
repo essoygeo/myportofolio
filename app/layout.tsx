@@ -16,8 +16,8 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="fr" className="dark">
-      <body className="bg-slate-950 text-white antialiased">
+    <html lang="fr">
+      <body className="bg-white text-slate-900 antialiased">
         <div
           aria-hidden="true"
           className="grid-overlay pointer-events-none fixed inset-0 -z-10"
