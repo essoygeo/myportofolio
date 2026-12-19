@@ -251,7 +251,7 @@ export const portfolioData: PortfolioData = {
           category: "Mobile",
           description:
             "Projet mobile qui met en relation des parents et des répétiteurs grâce à un algorithme intelligent de mise en relation, avec planification des séances et une passerelle de paiement des séances.",
-          technologies: ["Dart", "Flutter", "Firebase Auth", "Laravel", "Sanctum"],
+          technologies: ["Dart", "Flutter", "Firebase", "Laravel", "Sanctum"],
           githubUrl: "https://github.com/essoygeo/repeto_mobile-master",
           image: "/repetomobile/repeto-1.jpeg",
           imageFit: "cover",
@@ -472,7 +472,7 @@ export const portfolioData: PortfolioData = {
           category: "Mobile",
           description:
             "A mobile project connecting parents with tutors through a smart matching algorithm, with session scheduling and a payment gateway for sessions.",
-          technologies: ["Dart", "Flutter", "Firebase Auth", "Laravel", "Sanctum"],
+          technologies: ["Dart", "Flutter", "Firebase", "Laravel", "Sanctum"],
           githubUrl: "https://github.com/essoygeo/repeto_mobile-master",
           image: "/repetomobile/repeto-1.jpeg",
           imageFit: "cover",
