@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Images, X } from "lucide-react";
 import Image from "next/image";
 import type { Locale, Project } from "@/data/portfolio";
+import { MascotAvatar } from "@/components/site/mascot-me";
 import { cn } from "@/lib/cn";
 
 type ProjectExplainerProps = {
@@ -13,16 +14,18 @@ type ProjectExplainerProps = {
   onClose: () => void;
 };
 
-const AUTO_CLOSE_MS = 21000;
-const POINT_INTERVAL_MS = 2800;
+const AUTO_CLOSE_MS = 30000;
+const POINT_INTERVAL_MS = 3200;
 
 export function ProjectExplainer({ project, locale, onClose }: ProjectExplainerProps) {
   const reducedMotion = useReducedMotion();
   const reduced = reducedMotion === true;
   const [pointIndex, setPointIndex] = useState(0);
   const [imageIndex, setImageIndex] = useState(0);
+  const [pose, setPose] = useState<"in" | "out">("in");
   const closeTimerRef = useRef<number | null>(null);
   const pointTimerRef = useRef<number | null>(null);
+  const poseTimerRef = useRef<number | null>(null);
 
   const isFr = locale === "fr";
 
@@ -30,25 +33,46 @@ export function ProjectExplainer({ project, locale, onClose }: ProjectExplainerP
     if (!project) return;
     setPointIndex(0);
     setImageIndex(0);
+    setPose("in");
+
+    if (typeof document !== "undefined") {
+      document.body.dataset.projectExplainerOpen = "1";
+      window.dispatchEvent(new Event("project-explainer-toggle"));
+    }
 
     const total = (project.explain?.points?.length ?? 0) + 2;
     pointTimerRef.current = window.setInterval(() => {
       setPointIndex((index) => (index < total - 1 ? index + 1 : index));
     }, POINT_INTERVAL_MS);
 
+    if (!reduced) {
+      poseTimerRef.current = window.setInterval(() => {
+        setPose((p) => (p === "in" ? "out" : "in"));
+      }, 4200);
+    }
+
     closeTimerRef.current = window.setTimeout(onClose, AUTO_CLOSE_MS);
 
     return () => {
       if (pointTimerRef.current !== null) window.clearInterval(pointTimerRef.current);
       if (closeTimerRef.current !== null) window.clearTimeout(closeTimerRef.current);
+      if (poseTimerRef.current !== null) window.clearInterval(poseTimerRef.current);
+      if (typeof document !== "undefined") {
+        delete document.body.dataset.projectExplainerOpen;
+        window.dispatchEvent(new Event("project-explainer-toggle"));
+      }
     };
-  }, [project, onClose]);
+  }, [project, onClose, reduced]);
 
   const explain = project?.explain;
   const images = explain?.images ?? [];
   const total = (explain?.points?.length ?? 0) + 2;
   const currentPoint = pointIndex === 0 ? null : explain?.points[pointIndex - 1];
   const isDone = pointIndex >= total - 1;
+  const isTalking = !isDone;
+  const mascotX = pose === "in" ? 0 : -18;
+  const mascotY = pose === "in" ? 0 : 10;
+  const mascotScale = pose === "in" ? 1 : 0.78;
 
   useEffect(() => {
     if (images.length > 0) setImageIndex(pointIndex % images.length);
@@ -196,7 +220,7 @@ export function ProjectExplainer({ project, locale, onClose }: ProjectExplainerP
                 <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
               </div>
 
-              <div className="min-h-64 p-5 sm:min-h-72 sm:p-7">
+              <div className="min-h-64 p-5 pb-16 sm:min-h-72 sm:p-7 sm:pb-20">
                 {/* Ligne + règle */}
                 <div className="relative">
                   <div className="flex items-start gap-3">
@@ -262,6 +286,38 @@ export function ProjectExplainer({ project, locale, onClose }: ProjectExplainerP
                   </div>
                 </div>
               </div>
+
+              <motion.div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-2 right-3 z-10 origin-bottom-right scale-[0.82] sm:bottom-3 sm:right-4 sm:scale-100"
+                animate={reduced ? { opacity: 1 } : { opacity: pose === "in" ? 1 : 0, x: mascotX, y: mascotY, scale: mascotScale }}
+                transition={{ type: "spring", stiffness: 220, damping: 24 }}
+              >
+                <div className="relative">
+                  <MascotAvatar
+                    size="md"
+                    reduced={reduced}
+                    eyes={isDone ? "happy" : "normal"}
+                    mouth={isTalking ? "talk" : "smile"}
+                    blush={isDone}
+                    wave={isTalking && pose === "in"}
+                    talking={isTalking}
+                    walking={false}
+                    hopKey={pointIndex}
+                    eyeOffset={{ x: -2, y: 0 }}
+                  />
+                  {!reduced && isTalking && pose === "in" ? (
+                    <motion.span
+                      animate={{ x: [0, -5, 0], opacity: [0.45, 1, 0.45] }}
+                      transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
+                      className="absolute -left-7 top-5 flex items-center"
+                    >
+                      <span className="h-1 w-5 rounded-full bg-cyan-500/70" />
+                      <span className="-ml-0.5 h-0 w-0 border-y-[4px] border-r-[6px] border-y-transparent border-r-cyan-500/70" />
+                    </motion.span>
+                  ) : null}
+                </div>
+              </motion.div>
             </div>
 
             {/* Points listés en bas */}

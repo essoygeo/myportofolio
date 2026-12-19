@@ -87,7 +87,7 @@ const TIPS: Record<Locale, Record<string, string>> = {
 type EyesVariant = "normal" | "happy" | "wink";
 type MouthVariant = "smile" | "open" | "talk";
 
-type MascotAvatarProps = {
+export type MascotAvatarProps = {
   size: "md" | "lg";
   reduced: boolean;
   eyes: EyesVariant;
@@ -126,7 +126,7 @@ function HappyEye() {
   return <span className="h-[3px] w-2.5 rounded-b-full bg-white/95" />;
 }
 
-function MascotAvatar({
+export function MascotAvatar({
   size,
   reduced,
   eyes,
@@ -388,6 +388,7 @@ export function MascotMe({ locale, name, role }: MascotMeProps) {
   const [typed, setTyped] = useState("");
   const [tip, setTip] = useState<string | null>(null);
   const [eyeOffset, setEyeOffset] = useState({ x: 0, y: 0 });
+  const [hiddenByExplainer, setHiddenByExplainer] = useState(false);
 
   // La mascotte "marche" le long de la page en fonction du scroll
   const { scrollYProgress } = useScroll();
@@ -544,6 +545,14 @@ export function MascotMe({ locale, name, role }: MascotMeProps) {
     };
   }, []);
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const sync = () => setHiddenByExplainer(document.body.dataset.projectExplainerOpen === "1");
+    sync();
+    window.addEventListener("project-explainer-toggle", sync);
+    return () => window.removeEventListener("project-explainer-toggle", sync);
+  }, []);
+
   const goNext = useCallback(() => {
     if (step >= steps.length - 1) {
       try {
@@ -571,6 +580,8 @@ export function MascotMe({ locale, name, role }: MascotMeProps) {
     setStep(0);
     setMode("open");
   }, [clearTip]);
+
+  if (hiddenByExplainer) return null;
 
   return (
     <div className="pointer-events-none fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] left-4 z-[70] sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] sm:left-6">
